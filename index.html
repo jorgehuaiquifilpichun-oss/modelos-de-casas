@@ -97,7 +97,7 @@ const cy=(p,m,r,h,x,y,z)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,h,14),m
 const g0=new T.Mesh(new T.PlaneGeometry(240,240),mats.grass);g0.rotation.x=-Math.PI/2;g0.position.y=-.3;g0.receiveShadow=true;ENV.add(g0);
 /* Fundación y piso */
 bx(house,mats.con,3.9,.3,6.9,0,-.15,0);bx(house,mats.floor,3.4,.05,6.4,0,.025,0,1);bx(house,mats.tile,1.1,.02,1.45,1.15,.06,-2.475);
-bx(house,mats.ceil,3.4,.04,6.4,0,2.52,0);
+const ceiling=bx(house,mats.ceil,3.4,.04,6.4,0,2.52,0);
 /* Muros con vanos */
 const WH=2.5,t=.1,doors=[],BX=[];
 function wall(ax,c,a0,a1,ops,out){ops=[...ops].sort((p,q)=>p.p-q.p);const P=[];let cur=a0;
@@ -168,8 +168,8 @@ let qual=1;function setQ(i){qual=i;rd.setPixelRatio(Math.min(devicePixelRatio,[1
 const VW={ext:[35,20,11],aer:[35,55,14],plan:[0,89,12],noroof:[35,42,9],N:[180,6,12],S:[0,6,12],E:[90,6,12],O:[270,6,12]};
 let envOn=true,o={az:35,el:20,r:11},walk=false,yaw=0,pit=0,mode='ext',mv={},spd=1,hideF=false,roofOn=true;
 const tgt=V(0,1.2,0),pos=V(1,1.6,2.3);
-function go(v){mode=v;walk=v=='walk';$('#pad').style.display=walk?'grid':'none';if(walk){yaw=0;pit=0;pos.set(1,1.6,2.3)}else{const w=VW[v];[o.az,o.el,o.r]=w;updRoof()}render()}
-function updRoof(){roofG.visible=roofOn&&(walk||(mode!='plan'&&mode!='noroof'))}
+function go(v){mode=v;walk=v=='walk';$('#pad').style.display=walk?'grid':'none';if(walk){yaw=0;pit=0;pos.set(1,1.6,2.3)}else{const w=VW[v];[o.az,o.el,o.r]=w}updRoof();render()}
+function updRoof(){const visible=roofOn&&(walk||(mode!='plan'&&mode!='noroof'));roofG.visible=visible;ceiling.visible=visible}
 function camUpd(){if(walk){cam.position.copy(pos);cam.rotation.order='YXZ';cam.rotation.set(pit,yaw,0)}else{const az=o.az*Math.PI/180,el=o.el*Math.PI/180;cam.position.set(tgt.x+o.r*Math.cos(el)*Math.sin(az),tgt.y+o.r*Math.sin(el),tgt.z+o.r*Math.cos(el)*Math.cos(az));cam.lookAt(tgt)}}
 const ptr=new Map();let pd=0;const cvn=$('#c');
 cvn.addEventListener('pointerdown',e=>{cvn.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);pd=0});
